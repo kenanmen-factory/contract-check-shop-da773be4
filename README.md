@@ -1,8 +1,8 @@
 # Contract check shop
 
-An application that processes contract check shop tickets by refunding what each customer asks for up to the paid amount.
+An application that processes contract check shop tickets by refunding what each customer asks for up to the paid amount. Change check-change-1: Updated the existing refund rule to also post every refund in #approvals. Effective: immediately.
 
-Built by **verified-delivery-harness**, version 1.0.0. Nobody wrote or reviewed this code by hand.
+Built by **verified-delivery-harness**, version 1.1.0. Nobody wrote or reviewed this code by hand.
 
 - `mold.json`: what the client's people said: every rule with its source, every default marked with its reason.
 - `src/logic.ts`: this product's decisions, written by the builder model from the mold.

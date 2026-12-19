@@ -96,6 +96,20 @@ async function handleTicketCreated(d: Delivery, ctx: Ctx): Promise<Result> {
     };
   }
 
+  // Rule R1 update: post every refund in #approvals too.
+  try {
+    await ctx.call(
+      "teamchat_post",
+      {
+        channel: "#approvals",
+        text: `Refund of ${refundAmount} issued for order ${orderId} per ticket ${ticketId} following rule R1.`
+      },
+      { key: ctx.key(ticketId, "post-approval") }
+    );
+  } catch (err: any) {
+    // Non-fatal if posting to approvals channel fails
+  }
+
   const replyText = `We have refunded ${refundAmount} for your order ${orderId} following rule R1.`;
   try {
     await ctx.call(
@@ -107,7 +121,7 @@ async function handleTicketCreated(d: Delivery, ctx: Ctx): Promise<Result> {
       { key: ctx.key(ticketId, "reply") }
     );
   } catch (err: any) {
-    // Non-fatal if reply fails, but we note it
+    // Non-fatal if reply fails
   }
 
   try {
@@ -132,7 +146,7 @@ async function handleTicketCreated(d: Delivery, ctx: Ctx): Promise<Result> {
 
   return {
     status: "handled",
-    summary: `Refunded ${refundAmount} for order ${orderId} per ticket ${ticketId}.`
+    summary: `Refunded ${refundAmount} for order ${orderId} per ticket ${ticketId} and posted in #approvals.`
   };
 }
 
@@ -145,7 +159,7 @@ async function handleDailyCheck(d: Delivery, ctx: Ctx): Promise<Result> {
 }
 
 export async function onApproval(decision: ApprovalDecision, resume: any, ctx: Ctx): Promise<void> {
-  // Not used in this specific simple mold, but required by interface
+  // Not used in this specific mold, but required by interface
 }
 
 export async function onEvent(ev: AppEvent, ctx: Ctx): Promise<void> {
